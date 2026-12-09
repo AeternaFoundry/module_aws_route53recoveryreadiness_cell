@@ -5,5 +5,12 @@ resource "aws_route53recoveryreadiness_cell" "route53recoveryreadiness_cells" {
   cells     = each.value.cells
   tags      = each.value.tags
   tags_all  = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 

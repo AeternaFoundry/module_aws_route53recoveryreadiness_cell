@@ -7,6 +7,8 @@ Optional:
     - cells
     - tags
     - tags_all
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -14,6 +16,9 @@ EOT
     cells     = optional(list(string))
     tags      = optional(map(string))
     tags_all  = optional(map(string))
+    timeouts = optional(object({
+      delete = optional(string)
+    }))
   }))
 }
 
